@@ -14,7 +14,7 @@
             <section class="grid grid-3" style="margin-top:18px">
                 <article class="card metric-card"><div class="icon-tile">P</div><div><strong>{{ \App\Models\Pengumuman::count() }}</strong><span>Pengumuman rayon</span></div></article>
                 <article class="card metric-card"><div class="icon-tile">J</div><div><strong>{{ $jumlahJadwal }}</strong><span>Jadwal mendatang</span></div></article>
-                <article class="card metric-card"><div class="icon-tile">G</div><div><strong>12</strong><span>Dokumentasi galeri</span></div></article>
+                <article class="card metric-card"><div class="icon-tile">G</div><div><strong>{{ $jumlahFotoGaleri }}</strong><span>Dokumentasi galeri</span></div></article>
             </section>
 
             <section class="grid grid-2" style="margin-top:22px">

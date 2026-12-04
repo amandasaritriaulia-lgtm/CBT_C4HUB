@@ -5,7 +5,7 @@
 @section('content')
     <div class="page-wrap">
         <div class="container">
-            <div class="page-heading"><div><p class="eyebrow">Papan informasi</p><h1>Pengumuman rayon</h1><p class="muted small">Kabar dan informasi terbaru untuk keluarga Cibedug 4.</p></div></div>
+            <div class="page-heading"><div><p class="eyebrow">{{ $portalSettings->get('announcement_eyebrow') }}</p><h1>{{ $portalSettings->get('announcement_title') }}</h1><p class="muted small">{{ $portalSettings->get('announcement_description') }}</p></div></div>
             @forelse ($pengumumans as $pengumuman)
                 <article class="card" style="margin-bottom:13px">
                     <div class="detail-meta"><span class="badge">Pengumuman</span><span class="muted small">{{ \Illuminate\Support\Carbon::parse($pengumuman->tanggal)->format('d F Y') }}</span></div>

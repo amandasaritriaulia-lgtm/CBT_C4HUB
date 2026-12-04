@@ -1,4 +1,4 @@
-<form class="card" action="{{ $action }}" method="POST" style="max-width:760px">
+<form class="card" action="{{ $action }}" method="POST" enctype="multipart/form-data" style="max-width:760px">
     @csrf
     @if ($method !== 'POST')
         @method($method)
@@ -27,6 +27,18 @@
         <label for="konten">Isi pengumuman</label>
         <textarea class="form-control" id="konten" name="konten" rows="7" required>{{ old('konten', $pengumuman->konten ?? '') }}</textarea>
         @error('konten')
+            <span class="form-error">{{ $message }}</span>
+        @enderror
+    </div>
+    <div class="form-group">
+        <label for="gambar">Gambar pengumuman (opsional)</label>
+        <input class="form-control" id="gambar" name="gambar" type="file" accept="image/jpeg,image/png,image/webp">
+        <span class="muted small">JPG, PNG, atau WebP, maksimal 5 MB.</span>
+        @if (isset($pengumuman) && $pengumuman->gambar)
+            <img class="form-image-preview" src="{{ asset('storage/' . $pengumuman->gambar) }}"
+                alt="Gambar pengumuman saat ini">
+        @endif
+        @error('gambar')
             <span class="form-error">{{ $message }}</span>
         @enderror
     </div>

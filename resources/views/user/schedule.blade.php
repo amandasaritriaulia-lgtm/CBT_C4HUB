@@ -6,7 +6,7 @@
     <div class="page-wrap">
         <div class="container">
             <div class="page-heading">
-                <div><p class="eyebrow">Catat tanggalnya</p><h1>Jadwal kegiatan</h1><p class="muted small">Agenda bersama keluarga besar Rayon Cibedug 4.</p></div>
+                <div><p class="eyebrow">{{ $portalSettings->get('schedule_eyebrow') }}</p><h1>{{ $portalSettings->get('schedule_title') }}</h1><p class="muted small">{{ $portalSettings->get('schedule_description') }}</p></div>
                 @auth
                     @if (strtolower(Auth::user()->role) === 'admin')
                         <a class="button button-primary" href="{{ route('admin.schedule.index') }}">Kelola jadwal</a>
